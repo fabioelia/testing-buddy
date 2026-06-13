@@ -1,0 +1,31 @@
+{
+  "name": "testing-buddy",
+  "version": "0.1.0",
+  "description": "Automated regression-detection: point it at a repo, get a risk-ranked test plan for recent changes.",
+  "type": "module",
+  "bin": {
+    "testing-buddy": "bin/testing-buddy.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "analyze": "node bin/testing-buddy.mjs analyze"
+  },
+  "keywords": [
+    "testing",
+    "regression",
+    "test-selection",
+    "test-impact-analysis",
+    "ci",
+    "llm"
+  ],
+  "license": "MIT",
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "GOALS.md"
+  ]
+}

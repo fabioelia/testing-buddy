@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'" />
+    <title>testing-buddy</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 0; padding: 1.5rem; background: #faf9f6; color: #1c1c1c; }
+      h1 { font-size: 1.25rem; }
+      .row { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; }
+      button { padding: 0.5rem 1rem; border: 1px solid #999; border-radius: 6px; background: #fff; cursor: pointer; }
+      button:hover { background: #f0f0f0; }
+      input { padding: 0.45rem 0.6rem; border: 1px solid #ccc; border-radius: 6px; }
+      #repo { font-family: monospace; color: #555; }
+      pre { background: #1e1e1e; color: #e6e6e6; padding: 1rem; border-radius: 8px; overflow: auto; white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <h1>🧪 testing-buddy</h1>
+    <div class="row">
+      <button id="pick">Choose repository…</button>
+      <span id="repo">(none selected)</span>
+    </div>
+    <div class="row">
+      <label>Window (optional): <input id="since" placeholder="e.g. 24h, 7d" /></label>
+      <button id="run" disabled>Analyze</button>
+    </div>
+    <pre id="out">Pick a repository to analyze its recent changes.</pre>
+
+    <script>
+      let repo = null;
+      const $ = (id) => document.getElementById(id);
+
+      $("pick").onclick = async () => {
+        const r = await window.buddy.pickRepo();
+        if (r) {
+          repo = r;
+          $("repo").textContent = r;
+          $("run").disabled = false;
+        }
+      };
+
+      $("run").onclick = async () => {
+        if (!repo) return;
+        $("out").textContent = "Analyzing…";
+        const res = await window.buddy.analyze({ repo, since: $("since").value.trim() || undefined });
+        $("out").textContent = res.output || "(no output)";
+      };
+    </script>
+  </body>
+</html>
