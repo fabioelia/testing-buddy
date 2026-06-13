@@ -1,0 +1,14 @@
+{
+  "name": "testing-buddy-desktop",
+  "version": "0.1.0",
+  "description": "Optional local desktop runner for testing-buddy (Electron).",
+  "private": true,
+  "main": "main.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}
